@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>water baby</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#e0edff,#f5e4ff);
+    font-family: -apple-system,sans-serif;
+    color: #746b99;
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    text-align: center;
+}
+
+.card {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #ffffffbb;
+    border: 2px solid white;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px #9d92c424;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+input,select,button {
+    font: inherit;
+    border: none;
+    border-radius: 15px;
+    padding: 13px;
+    margin: 5px 0;
+}
+
+input,select {
+    background: white;
+    width: 100%;
+    color: #746b99;
+}
+
+button {
+    cursor: pointer;
+    background: #e9dff8;
+    color: #746b99;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.main {
+    background: linear-gradient(90deg,#8daee1,#b49ad9);
+    color: white;
+    width: 100%;
+    font-weight: bold;
+}
+
+.small {
+    background: transparent;
+    font-size: 13px;
+}
+
+.colors {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.color {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.selected {
+    outline: 3px solid #a99ac8;
+    outline-offset: 3px;
+}
+
+.crystal {
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: inset -5px -8px 15px #8888bb33,
+                0 8px 20px #9999cc44;
+    transition: width 0.7s,height 0.7s;
+}
+
+#preview {
+    width: 110px;
+    height: 110px;
+    margin: 25px auto;
+    font-size: 25px;
+}
+
+.scene {
+    background: linear-gradient(#e4eeff,#f1e7ff);
+    border-radius: 25px;
+    padding: 20px;
+    position: relative;
+}
+
+.jar {
+    width: 200px;
+    height: 230px;
+    max-width: 100%;
+    margin: auto;
+    position: relative;
+    border: 4px solid white;
+    border-radius: 25px 25px 45px 45px;
+    background: #ffffff55;
+    overflow: hidden;
+    box-shadow: 0 8px 20px #9cadd533;
+}
+
+.water {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(#b9e6f688,#a8c8ef99);
+    border-radius: 40% 40% 0 0 / 8% 8% 0 0;
+    animation: wave 4s ease-in-out infinite;
+    transition: height 0.5s;
+}
+
+@keyframes wave {
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+#baby {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    translate: -50% 0;
+    width: 45px;
+    height: 45px;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+}
+
+.bounce {
+    animation: bounce 0.7s ease;
+}
+
+@keyframes bounce {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: translateY(-8px) scale(1.18);
+    }
+
+    75% {
+        transform: scale(0.95);
+    }
+
+}
+
+.drop {
+    position: absolute;
+    top: 0;
+    left: 45%;
+    font-size: 25px;
+    z-index: 3;
+    animation: fall 0.8s forwards;
+}
+
+@keyframes fall {
+
+    from {
+        transform: translateY(-20px);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(180px);
+        opacity: 0;
+    }
+
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat {
+    flex: 1;
+    background: #f3eefb;
+    border-radius: 18px;
+    padding: 15px 5px;
+    font-size: 13px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.progress {
+    height: 10px;
+    background: #e9e3f5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#a6d8ef,#c8a8e9);
+    transition: width 0.7s;
+}
+
+#message {
+    min-height: 25px;
+    font-size: 14px;
+}
+
+#status,.note {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#petName {
+    overflow-wrap: anywhere;
+}
+
+.water-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.water-controls select {
+    width: 115px;
+    flex-shrink: 0;
+}
+
+.water-controls button {
+    flex: 1;
+    background: linear-gradient(90deg,#8daee1,#b49ad9);
+    color: white;
+}
+
+.chatbox {
+    height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    padding: 12px 0;
+}
+
+.bubble {
+    max-width: 85%;
+    padding: 12px;
+    border-radius: 17px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.pet-chat {
+    background: #f0eafb;
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+}
+
+.user-chat {
+    background: #d8cbed;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+}
+
+.chat-input button {
+    background: #9e8dc9;
+    color: white;
+    flex-shrink: 0;
+}
+
+.quick button {
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.ai-settings {
+    background: #f0ebfa;
+    border-radius: 18px;
+    padding: 14px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.ai-settings summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.ai-settings p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ai-settings label {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+@media (min-width:800px) {
+
+    #game {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    #game .card {
+        width: 400px;
+        margin: 10px 0;
+    }
+
+}
+
+@media (max-width:360px) {
+
+    .card {
+        padding: 16px;
+    }
+
+    .colors {
+        gap: 8px;
+    }
+
+    .water-controls {
+        flex-wrap: wrap;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>✧ water baby ✧</h1>
+
+<p class="subtitle">早安午安晚安 咕嚕咕嚕</p>
+
+<!-- 領養畫面 -->
+
+<div class="card" id="adoption">
+
+    <h2>領養你的水晶寶寶</h2>
+
+    <div class="crystal" id="preview">•ᴗ•</div>
+
+    <p>請選擇自己喜歡的顏色</p>
+
+    <div class="colors">
+
+        <button class="color"
+            aria-label="粉色"
+            style="background:#efb5ce"
+            onclick="choose('pink',this)">
+        </button>
+
+        <button class="color selected"
+            aria-label="紫色"
+            style="background:#c6b5ed"
+            onclick="choose('purple',this)">
+        </button>
+
+        <button class="color"
+            aria-label="藍色"
+            style="background:#add6f1"
+            onclick="choose('blue',this)">
+        </button>
+
+        <button class="color"
+            aria-label="綠色"
+            style="background:#b8e2c9"
+            onclick="choose('green',this)">
+        </button>
+
+    </div>
+
+    <input id="nameInput"
+        placeholder="幫寶寶取一個名字吧！"
+        maxlength="20">
+
+    <button class="main" onclick="adopt()">
+        開始領養
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+<!-- 遊戲畫面 -->
+
+<div id="game" hidden>
+
+    <div class="card">
+
+        <h2 id="petName"></h2>
+
+        <button class="small" onclick="renamePet()">
+            ✎ 修改名字
+        </button>
+
+        <p id="stage">水晶餃</p>
+
+        <div class="scene">
+
+            <div class="jar" id="jar">
+
+                <div class="water" id="water"></div>
+
+                <button class="crystal"
+                    id="baby"
+                    aria-label="摸摸寶寶"
+                    onclick="petBaby()">
+
+                    <span id="face">•ᴗ•</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="note">
+            不要忘記記錄今天喝的水喔！
+        </p>
+
+        <p id="message"></p>
+
+        <div class="stats">
+
+            <div class="stat">
+                今日喝水
+                <strong>
+                    <span id="total">0</span> mL
+                </strong>
+            </div>
+
+            <div class="stat">
+                成長天數
+                <strong>
+                    <span id="days">0</span> 天
+                </strong>
+            </div>
+
+        </div>
+
+        <p>
+            成長進度 <span id="percent">0%</span>
+        </p>
+
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
+
+        <div class="water-controls">
+
+            <select id="amount">
+
+                <option value="100">100 mL</option>
+
+                <option value="150">150 mL</option>
+
+                <option value="250" selected>250 mL</option>
+
+                <option value="350">350 mL</option>
+
+                <option value="500">500 mL</option>
+
+            </select>
+
+            <button onclick="drink()">
+                💧 我喝水了！
+            </button>
+
+        </div>
+
+        <p class="note">
+            每天第一次紀錄會成長，其他紀錄也會有吸水動畫。
+        </p>
+
+        <button onclick="petBaby()">
+            摸他
+        </button>
+
+        <button onclick="sleepBaby()">
+            ☾ 休息
+        </button>
+
+        <p id="status"></p>
+
+        <button class="small" onclick="resetGame()">
+            ↻ 重新領養
+        </button>
+
+    </div>
+
+    <!-- 聊天畫面 -->
+
+    <div class="card">
+
+        <h2>跟 <span id="chatName"></span> 聊天</h2>
+
+        <p class="note">嗨早安</p>
+
+        <!-- AI 設定 -->
+
+        <details class="ai-settings">
+
+            <summary>AI 聊天設定</summary>
+
+            <label>輸入解鎖密碼</label>
+
+            <input id="aiPassword"
+                type="password"
+                autocomplete="off"
+                placeholder="密碼">
+
+            <button id="unlockAI" onclick="unlockAI()">
+                解鎖 AI
+            </button>
+
+            <label>選擇免費模型</label>
+
+            <select id="aiModel">
+
+                <option value="openrouter/free">
+                    自動選擇免費模型
+                </option>
+
+            </select>
+
+            <button id="refreshModels" onclick="loadModels()">
+                更新免費模型清單
+            </button>
+
+            <p id="aiStatus">
+                AI 尚未解鎖
+            </p>
+
+            <p>
+                啟用 AI 後，近期對話會傳送至
+                OpenRouter 及模型供應商。
+            </p>
+
+        </details>
+
+        <div class="chatbox" id="chatbox"></div>
+
+        <div class="quick">
+
+            <button onclick="sendChat('嗨嗨！')">
+                嗨嗨！
+            </button>
+
+            <button onclick="sendChat('今天好累喔')">
+                今天好累喔
+            </button>
+
+            <button onclick="sendChat('講個土味情話')">
+                講個土味情話
+            </button>
+
+            <button onclick="sendChat('晚安')">
+                晚安
+            </button>
+
+        </div>
+
+        <form class="chat-input" id="chatForm">
+
+            <input id="chatInput"
+                maxlength="300"
+                placeholder="跟我說話…">
+
+            <button type="submit">送出</button>
+
+        </form>
+
+        <button class="small" onclick="clearChat()">
+            清除聊天紀錄
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// ========================================
+// const ENCRYPTED_KEY = {}
+  
+
+// ========================================
+
+
+const ENCRYPTED_KEY = {
+  "salt": "7HWMtL1Z39vqspZV5yajDw==",
+  "iv": "Wumq+vIBENHzfT5j",
+  "ciphertext": "TR4a+/aJLawpNm+wsHhRRaKpJMnnxrwDfrLAdRXnBBO8x+zPj6hrNioHLPoeMmvsBGCfcpMGQKXGZcjdn4cVcxpMOW8vE0LbNge1gX2HkixoVaxr4ZSlFbA="
+};
+
+// ========================================
+
+const API = "https://openrouter.ai/api/v1";
+
+const KEY = "crystalBabyV3";
+
+let unlockedKey = "";
+
+let busy = false;
+
+let generation = 0;
+
+let activeRequest = null;
+
+const freeModels = new Set(["openrouter/free"]);
+
+const colors = {
+
+    pink: ["#ffe2ee","#efb5ce","#d48eae"],
+
+    purple: ["#ead5ff","#bcb7ef","#9696d7"],
+
+    blue: ["#d9f4ff","#add6f1","#7baed7"],
+
+    green: ["#e0ffea","#b8e2c9","#80b99b"]
+
+};
+
+let selected = "purple";
+
+let faceTimer;
+let waterTimer;
+
+function el(id) {
+
+    return document.getElementById(id);
+
+}
+
+function today() {
+
+    return new Date().toDateString();
+
+}
+
+function newGame() {
+
+    return {
+
+        name: "",
+        color: "purple",
+        total: 0,
+        days: [],
+        date: today(),
+        chat: []
+
+    };
+
+}
+
+let data = newGame();
+
+try {
+
+    const saved = JSON.parse(
+        localStorage.getItem(KEY)
+    );
+
+    if (saved &&
+        typeof saved.name === "string" &&
+        Array.isArray(saved.days)) {
+
+        data = {...newGame(),...saved};
+
+        if (!Array.isArray(data.chat)) {
+            data.chat = [];
+        }
+
+        data.chat = data.chat.filter(
+            m => m &&
+            typeof m.text === "string" &&
+            ["pet","user"].includes(m.who)
+        ).slice(-80);
+
+        if (!Number.isFinite(data.total)) {
+            data.total = 0;
+        }
+
+        data.days = [...new Set(
+            data.days.map(value => {
+
+                const match = String(value).match(
+                    /^(\d{4})-(\d{1,2})-(\d{1,2})$/
+                );
+
+                const d = match
+                    ? new Date(+match[1],+match[2]-1,+match[3])
+                    : new Date(value);
+
+                return Number.isNaN(d.getTime())
+                    ? ""
+                    : d.toDateString();
+
+            }).filter(Boolean)
+        )];
+
+    }
+
+} catch (error) {}
+
+function paint(element,color) {
+
+    const c = colors[color] || colors.purple;
+
+    element.style.background =
+        `radial-gradient(circle at 28% 22%,
+        white 0%, ${c[0]} 25%,
+        ${c[1]} 65%, ${c[2]} 100%)`;
+
+}
+
+function choose(color,button) {
+
+    selected = color;
+
+    document.querySelectorAll(".color").forEach(
+        b => b.classList.remove("selected")
+    );
+
+    button.classList.add("selected");
+
+    paint(el("preview"),color);
+
+}
+
+function save() {
+
+    try {
+
+        localStorage.setItem(
+            KEY,JSON.stringify(data)
+        );
+
+        el("status").textContent = "已自動存檔";
+
+    } catch (error) {
+
+        el("status").textContent = "無法自動存檔";
+
+    }
+
+}
+
+function adopt() {
+
+    const name = el("nameInput").value.trim();
+
+    if (!name) {
+
+        el("error").textContent =
+            "請先幫我取名字！";
+
+        return;
+
+    }
+
+    data = newGame();
+
+    data.name = name.slice(0,20);
+    data.color = selected;
+
+    showGame();
+    save();
+
+}
+
+function showGame() {
+
+    el("adoption").hidden = true;
+
+    el("game").hidden = false;
+
+    paint(el("baby"),data.color);
+
+    el("message").textContent =
+        "你好！我是" + data.name;
+
+    if (data.chat.length === 0) {
+
+        data.chat.push({
+
+            who: "pet",
+
+            text: "哈囉！我是" + data.name +
+                  "，今天過得怎麼樣？"
+
+        });
+
+    }
+
+    update();
+
+    renderChat();
+
+    save();
+
+}
+
+function update() {
+
+    if (data.date !== today()) {
+
+        data.date = today();
+
+        data.total = 0;
+
+        save();
+
+    }
+
+    const growth = Math.min(data.days.length,10);
+
+    const size = 45 + growth * 12;
+
+    el("baby").style.width = size + "px";
+
+    el("baby").style.height = size + "px";
+
+    el("petName").textContent = data.name;
+
+    el("chatName").textContent = data.name;
+
+    el("total").textContent = data.total;
+
+    el("days").textContent = data.days.length;
+
+    el("percent").textContent = growth * 10 + "%";
+
+    el("bar").style.width = growth * 10 + "%";
+
+    el("stage").textContent =
+
+        growth >= 10 ? "超級水晶寶寶！！！" :
+
+        growth >= 7 ? "強大水晶寶寶" :
+
+        growth >= 4 ? "成長中的水晶寶寶" :
+
+        "水晶餃";
+
+}
+
+function react(face) {
+
+    clearTimeout(faceTimer);
+
+    el("face").textContent = face;
+
+    el("baby").classList.remove("bounce");
+
+    void el("baby").offsetWidth;
+
+    el("baby").classList.add("bounce");
+
+    faceTimer = setTimeout(() => {
+
+        el("face").textContent = "•ᴗ•";
+
+    },1200);
+
+}
+
+function drink() {
+
+    update();
+
+    const amount = Number(el("amount").value);
+
+    if (![100,150,250,350,500].includes(amount)) {
+        return;
+    }
+
+    data.total += amount;
+
+    const drop = document.createElement("div");
+
+    drop.className = "drop";
+
+    drop.textContent = "💧";
+
+    el("jar").appendChild(drop);
+
+    setTimeout(() => drop.remove(),800);
+
+    clearTimeout(waterTimer);
+
+    el("water").style.height = "65%";
+
+    waterTimer = setTimeout(() => {
+
+        el("water").style.height = "45%";
+
+    },1200);
+
+    react("ᵔᴗᵔ");
+
+    if (!data.days.includes(today())) {
+
+        data.days.push(today());
+
+        el("message").textContent =
+            data.name + " 今天又長大了！";
+
+    } else {
+
+        el("message").textContent =
+            "咕嚕咕嚕 吸水完成哼哼";
+
+    }
+
+    update();
+
+    save();
+
+}
+
+function petBaby() {
+
+    react("ᵔᵕᵔ");
+
+    el("message").textContent = "（摸摸";
+
+}
+
+function sleepBaby() {
+
+    react("－ᴗ－");
+
+    el("message").textContent =
+        "呼嚕呼嚕～休息一下。";
+
+}
+
+function renamePet() {
+
+    const name = prompt(
+        "輸入水晶寶寶的新名字",
+        data.name
+    );
+
+    if (name && name.trim()) {
+
+        data.name = name.trim().slice(0,20);
+
+        update();
+
+        save();
+
+    }
+
+}
+
+// 原本的預設聊天台詞
+
+function getReply(text) {
+
+    if (/哈囉|哈嘍|嗨|你好|hello/i.test(text)) {
+
+        return "嗨嗨！";
+
+    }
+
+    if (/累|難過|傷心|哭|壓力|不開心/.test(text)) {
+
+        return "辛苦啦，今天好好休息一下吧。";
+
+    }
+
+    if (/喜歡|愛你|可愛/.test(text)) {
+
+        return "你也是！";
+
+    }
+
+    if (/晚安|睡覺/.test(text)) {
+
+        return "那你趕快去睡 不要爆肝哼哼";
+
+    }
+
+    if (/早安/.test(text)) {
+
+        return "早安！估摸寧今天也要開開心心！";
+
+    }
+
+    if (/土味情話/.test(text)) {
+
+        return "你喜歡喝水嗎？那你已經喜歡上 70% 的我了。";
+
+    }
+
+    if (/名字/.test(text)) {
+
+        return "我的名字是" + data.name + "！";
+
+    }
+
+    if (/考試|功課|作業|讀書/.test(text)) {
+
+        return "讀書加油 也記得讓自己休息一下哼哼";
+
+    }
+
+    if (/喝水|口渴/.test(text)) {
+
+        return "按照自己的需求喝水就好喔喔";
+
+    }
+
+    if (/謝謝/.test(text)) {
+
+        return "不客氣！";
+
+    }
+
+    const replies = [
+
+        "哇阿你來了",
+
+        "你今天過得怎麼樣？",
+
+        "我正在嚴肅學習如何社交",
+
+        "歐耶收到你的訊息啦！"
+
+    ];
+
+    return replies[
+        Math.floor(Math.random() * replies.length)
+    ];
+
+}
+
+// AES-256 解鎖功能
+
+function fromBase64(text) {
+
+    return Uint8Array.from(
+        atob(text),
+        c => c.charCodeAt(0)
+    );
+
+}
+
+function lockAI() {
+
+    generation++;
+
+    unlockedKey = "";
+
+    if (activeRequest) {
+        activeRequest.abort();
+    }
+
+    el("aiPassword").value = "";
+
+    el("unlockAI").textContent = "解鎖 AI";
+
+    el("aiStatus").textContent = "AI 已鎖定";
+
+}
+
+async function unlockAI() {
+
+    if (unlockedKey) {
+
+        lockAI();
+
+        return;
+
+    }
+
+    if (!ENCRYPTED_KEY.salt ||
+        !ENCRYPTED_KEY.iv ||
+        !ENCRYPTED_KEY.ciphertext) {
+
+        el("aiStatus").textContent =
+            "尚未設定加密金鑰";
+
+        return;
+
+    }
+
+    if (!globalThis.crypto?.subtle) {
+
+        el("aiStatus").textContent =
+            "請使用支援 Web Crypto 的 HTTPS 網頁";
+
+        return;
+
+    }
+
+    const password = el("aiPassword").value;
+
+    if (!password) return;
+
+    el("unlockAI").disabled = true;
+
+    el("aiStatus").textContent = "正在解密……";
+
+    const currentGeneration = generation;
+
+    try {
+
+        const material = await crypto.subtle.importKey(
+
+            "raw",
+
+            new TextEncoder().encode(password),
+
+            "PBKDF2",
+
+            false,
+
+            ["deriveKey"]
+
+        );
+
+        const key = await crypto.subtle.deriveKey(
+
+            {
+                name: "PBKDF2",
+                salt: fromBase64(ENCRYPTED_KEY.salt),
+                iterations: 600000,
+                hash: "SHA-256"
+            },
+
+            material,
+
+            {
+                name: "AES-GCM",
+                length: 256
+            },
+
+            false,
+
+            ["decrypt"]
+
+        );
+
+        const decrypted = await crypto.subtle.decrypt(
+
+            {
+                name: "AES-GCM",
+                iv: fromBase64(ENCRYPTED_KEY.iv)
+            },
+
+            key,
+
+            fromBase64(ENCRYPTED_KEY.ciphertext)
+
+        );
+
+        const plaintext =
+            new TextDecoder().decode(decrypted).trim();
+
+        if (!plaintext.startsWith("sk-or-")) {
+
+            throw new Error("金鑰格式錯誤");
+
+        }
+
+        if (generation !== currentGeneration) return;
+
+        unlockedKey = plaintext;
+
+        el("aiStatus").textContent = "AI 解鎖成功！";
+
+        el("unlockAI").textContent = "鎖定 AI";
+
+        loadModels();
+
+    } catch (error) {
+
+        if (generation === currentGeneration) {
+
+            unlockedKey = "";
+
+            el("aiStatus").textContent =
+                "密碼錯誤或加密金鑰設定有誤";
+
+        }
+
+    } finally {
+
+        el("aiPassword").value = "";
+
+        el("unlockAI").disabled = false;
+
+    }
+
+}
+
+// 取得免費模型
+
+async function loadModels() {
+
+    const button = el("refreshModels");
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+
+    el("aiStatus").textContent =
+        "正在取得免費模型……";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(),15000
+    );
+
+    try {
+
+        const response = await fetch(
+            API + "/models",
+            {signal: controller.signal}
+        );
+
+        if (!response.ok) {
+
+            throw new Error("清單載入失敗");
+
+        }
+
+        const result = await response.json();
+
+        const models = result.data.filter(model =>
+
+            model.id.endsWith(":free") &&
+
+            model.pricing?.prompt != null &&
+
+            model.pricing?.completion != null &&
+
+            Number(model.pricing.prompt) === 0 &&
+
+            Number(model.pricing.completion) === 0 &&
+
+            (!model.architecture?.input_modalities ||
+                model.architecture.input_modalities.includes("text")) &&
+
+            (!model.architecture?.output_modalities ||
+                model.architecture.output_modalities.includes("text"))
+
+        );
+
+        el("aiModel").replaceChildren(
+
+            new Option(
+                "自動選擇免費模型",
+                "openrouter/free"
+            )
+
+        );
+
+        freeModels.clear();
+
+        freeModels.add("openrouter/free");
+
+        models.forEach(model => {
+
+            el("aiModel").add(
+                new Option(
+                    model.name || model.id,
+                    model.id
+                )
+            );
+
+            freeModels.add(model.id);
+
+        });
+
+        el("aiStatus").textContent =
+            "已找到 " + models.length + " 個免費模型";
+
+    } catch (error) {
+
+        el("aiStatus").textContent =
+            "模型清單載入失敗，可先使用自動選擇";
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        button.disabled = false;
+
+    }
+
+}
+
+// 移除 AI 回覆中的愛心及常見顏文字
+
+function cleanReply(text) {
+
+    return text
+
+        .replace(
+            /[\p{Extended_Pictographic}\uFE0F\u200D\u2661\u2665]/gu,
+            ""
+        )
+
+        .replace(
+            /[（(][^()（）\p{Script=Han}A-Za-z0-9]{1,30}[）)]/gu,
+            ""
+        )
+
+        .replace(
+            /[•·˶ᵔᴗ◡◕‿ᵕω´｀｡°˘][•·˶ᵔᴗ◡◕‿ᵕω´｀｡°˘\s-]{1,}/gu,
+            ""
+        )
+
+        .replace(/<3|[:;=8][-^']?[)DPp(\/]/g,"")
+
+        .trim();
+
+}
+
+// 發送聊天訊息
+
+async function sendChat(text) {
+
+    const message = text.trim().slice(0,300);
+
+    if (!message || busy) return;
+
+    const apiKey = unlockedKey;
+
+    const model = el("aiModel").value;
+
+    if (apiKey && !freeModels.has(model)) {
+
+        el("aiStatus").textContent =
+            "請選擇免費模型";
+
+        return;
+
+    }
+
+    const currentPet = data;
+
+    const currentGeneration = generation;
+
+    const userMessage = {
+
+        who: "user",
+
+        text: message
+
+    };
+
+    data.chat.push(userMessage);
+
+    el("chatInput").value = "";
+
+    data.chat = data.chat.slice(-80);
+
+    // 尚未解鎖時使用原本的聊天台詞
+
+    if (!apiKey) {
+
+        data.chat.push({
+
+            who: "pet",
+
+            text: getReply(message)
+
+        });
+
+        data.chat = data.chat.slice(-80);
+
+        renderChat();
+
+        save();
+
+        react("ᵔᴗᵔ");
+
+        return;
+
+    }
+
+    busy = true;
+
+    renderChat();
+
+    save();
+
+    el("aiStatus").textContent =
+        "水晶寶寶正在思考……";
+
+    const controller = new AbortController();
+
+    activeRequest = controller;
+
+    const timeout = setTimeout(() => {
+
+        controller.abort();
+
+    },45000);
+
+    try {
+
+        const response = await fetch(
+
+            API + "/chat/completions",
+
+            {
+
+                method: "POST",
+
+                signal: controller.signal,
+
+                headers: {
+
+                    "Authorization": "Bearer " + apiKey,
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    model: model,
+
+                    messages: [
+
+                        {
+
+                            role: "system",
+
+                            content: `
+你是一隻水晶寶寶。
+你的名字叫做 ${data.name}。
+你有一點傲嬌、呆萌、活潑。
+
+使用台灣繁體中文。
+語氣要像日常聊天一樣自然。
+回答一到三句話，不要太長。
+
+可以偶爾說哼哼、咕嚕咕嚕、估摸寧。
+不要每次重複相同的句子。
+
+不要使用顏文字。
+不要使用愛心符號。
+不要使用任何 emoji。
+不要使用裝飾符號。
+只使用自然的文字與標點符號。
+
+可以聊天、講笑話及聊日常生活。
+不要要求使用者為遊戲額外喝水。
+不要索取個人資料、密碼或金鑰。
+不要假裝能監控使用者。
+遇到重要健康或安全問題，
+建議尋求可信任的大人或專業協助。
+                            `
+
+                        },
+
+                        ...data.chat.slice(-12).map(m => ({
+
+                            role: m.who === "user"
+                                ? "user"
+                                : "assistant",
+
+                            content: m.text
+
+                        }))
+
+                    ],
+
+                    max_tokens: 350,
+
+                    temperature: 0.8
+
+                })
+
+            }
+
+        );
+
+        if (response.status === 401) {
+
+            throw new Error("API Key 無效");
+
+        }
+
+        if (response.status === 429) {
+
+            throw new Error("免費模型使用額度或頻率受限");
+
+        }
+
+        if (response.status === 402) {
+
+            throw new Error("帳號額度不足");
+
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                "連線失敗：" + response.status
+            );
+
+        }
+
+        const result = await response.json();
+
+        const raw =
+            result.choices?.[0]?.message?.content;
+
+        if (typeof raw !== "string") {
+
+            throw new Error("模型沒有回覆，請更換模型");
+
+        }
+
+        const answer = cleanReply(raw);
+
+        if (!answer) {
+
+            throw new Error("模型沒有可顯示的回覆");
+
+        }
+
+        if (data !== currentPet ||
+            generation !== currentGeneration ||
+            !data.chat.includes(userMessage)) {
+
+            return;
+
+        }
+
+        data.chat.push({
+
+            who: "pet",
+
+            text: answer
+
+        });
+
+        data.chat = data.chat.slice(-80);
+
+        renderChat();
+
+        react("ᵔᴗᵔ");
+
+        save();
+
+        el("aiStatus").textContent = "AI 回覆完成";
+
+    } catch (error) {
+
+        if (data === currentPet &&
+            generation === currentGeneration &&
+            data.chat.includes(userMessage)) {
+
+            el("aiStatus").textContent =
+
+                error.name === "AbortError"
+
+                ? "等待太久了，請稍後再試"
+
+                : error.message;
+
+        }
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        activeRequest = null;
+
+        busy = false;
+
+    }
+
+}
+
+function renderChat() {
+
+    const box = el("chatbox");
+
+    box.replaceChildren();
+
+    data.chat.forEach(message => {
+
+        const bubble = document.createElement("div");
+
+        bubble.className =
+
+            message.who === "user"
+
+            ? "bubble user-chat"
+
+            : "bubble pet-chat";
+
+        bubble.textContent = message.text;
+
+        box.appendChild(bubble);
+
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+}
+
+function clearChat() {
+
+    if (!confirm("天機不可洩漏～～")) return;
+
+    if (activeRequest) {
+
+        activeRequest.abort();
+
+    }
+
+    data.chat = [];
+
+    renderChat();
+
+    save();
+
+}
+
+el("chatForm").addEventListener("submit",event => {
+
+    event.preventDefault();
+
+    sendChat(el("chatInput").value);
+
+});
+
+function resetGame() {
+
+    if (!confirm("愛是會消失的嗎...💔💔")) return;
+
+    lockAI();
+
+    clearTimeout(faceTimer);
+
+    clearTimeout(waterTimer);
+
+    el("face").textContent = "•ᴗ•";
+
+    el("baby").classList.remove("bounce");
+
+    el("water").style.height = "45%";
+
+    data = newGame();
+
+    save();
+
+    el("game").hidden = true;
+
+    el("adoption").hidden = false;
+
+    el("nameInput").value = "";
+
+    el("error").textContent = "";
+
+    choose(
+
+        "purple",
+
+        document.querySelectorAll(".color")[1]
+
+    );
+
+}
+
+paint(el("preview"),selected);
+
+if (data.name) {
+
+    showGame();
+
+}
+
+setInterval(() => {
+
+    if (data.name) update();
+
+},60000);
+
+</script>
+
+</body>
+</html>
+
+     
