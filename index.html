@@ -1073,6 +1073,18 @@ function getReply(text) {
 
     }
 
+    if (/結語|隊長|指令|咖啡|雅竹|開喊|一節/.test(text)) {
+
+        return "不造";
+
+    }
+
+    if (/你知道/.test(text)) {
+
+        return "不造";
+
+    }
+    
     if (/喝水|口渴/.test(text)) {
 
         return "按照自己的需求喝水就好喔喔";
